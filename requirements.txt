@@ -1,0 +1,4 @@
+qai-hub-models
+ultralytics
+torch
+notebook
