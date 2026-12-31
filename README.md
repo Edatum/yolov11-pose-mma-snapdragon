@@ -38,6 +38,19 @@ python -m qai_hub_models.models.yolov11_pose.export --quantize w8a8
 
 Main keypoints (shoulders, elbows, wrists, hips) stay good after quantization. Can be used on fight or training videos to analyze stance or movements.
 
+## Possible Metrics from Keypoints (UFC/MMA)
+
+Even without real fight videos yet, these are metrics you can calculate once the model is running:
+
+- **Guard height**: Distance from wrist to shoulder. Higher value = higher guard.
+- **Stance width**: Distance between both ankles or hips. Wider stance = more stability.
+- **Punch distance**: Distance between wrist and the opponent's head/shoulder when the arm extends.
+- **Head movement**: Change in head keypoint position between frames. Useful to see slips or ducks.
+- **Balance**: Ratio of shoulder width vs hip width, or vertical alignment of head over hips.
+- **Attack readiness**: How extended the arms are and how open the guard is before a strike.
+
+These can be computed frame by frame after running YOLOv11-Pose. The quantized model makes it feasible to process video on a Snapdragon phone.
+
 ## Files
 
 - `notebooks/01_export_quantize_profile.ipynb` — Notebook with the steps.
