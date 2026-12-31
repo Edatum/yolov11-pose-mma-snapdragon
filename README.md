@@ -4,7 +4,7 @@ Intermediate project on inference and quantization with **YOLOv11-Pose** for pos
 
 ## Objective
 
-Export the YOLOv11-Pose model (YOLO11n-pose), quantize it to INT8 with Qualcomm AI Hub, and profile it on Snapdragon devices to measure latency, size, and keypoint quality.
+Export the YOLOv11-Pose model (YOLO11n-pose), quantize it to INT8 with Qualcomm AI Hub, and profile it on Snapdragon devices to measure latency, size, and keypoint quality. Then apply it to UFC fight images to calculate simple metrics (guard height, stance width, etc.).
 
 ## What I Did
 
@@ -12,7 +12,7 @@ Export the YOLOv11-Pose model (YOLO11n-pose), quantize it to INT8 with Qualcomm 
 - Applied w8a8 quantization (weights and activations in INT8).
 - Compared size (from ~11.1 MB to ~3.6 MB).
 - Profiled on a Snapdragon device via AI Hub Workbench.
-- Documented decisions following the analysis method (model radiography, visual verification of main keypoints).
+- Added scripts to work with a real UFC pose dataset and calculate keypoint metrics.
 
 ## How to Run
 
@@ -28,6 +28,17 @@ python -m qai_hub_models.models.yolov11_pose.demo
 python -m qai_hub_models.models.yolov11_pose.export --quantize w8a8
 ```
 
+### Using the UFC Dataset
+
+1. Download the **MMA Fighter Pose Estimation Dataset** from Mendeley:
+   https://data.mendeley.com/datasets/c456bnk8bm
+2. Place the zip in `data/mma_pose.zip`
+3. Run:
+   ```bash
+   python src/download_dataset.py
+   ```
+4. Use the model on the images and calculate metrics with `src/analyze_keypoints.py`
+
 ## Approximate Results
 
 | Version | Size    | Latency (approx) | Notes                          |
@@ -36,25 +47,22 @@ python -m qai_hub_models.models.yolov11_pose.export --quantize w8a8
 | w8a8    | ~3.6 MB | Better           | Good balance for mobile        |
 | w8a16   | ~5.8 MB | Intermediate     | More precision on keypoints    |
 
-Main keypoints (shoulders, elbows, wrists, hips) stay good after quantization. Can be used on fight or training videos to analyze stance or movements.
-
 ## Possible Metrics from Keypoints (UFC/MMA)
 
-Even without real fight videos yet, these are metrics you can calculate once the model is running:
+- **Guard height**: Distance from wrist to shoulder.
+- **Stance width**: Distance between hips.
+- **Punch distance**: How far the wrist extends.
+- **Head movement**: Change in head position between frames.
 
-- **Guard height**: Distance from wrist to shoulder. Higher value = higher guard.
-- **Stance width**: Distance between both ankles or hips. Wider stance = more stability.
-- **Punch distance**: Distance between wrist and the opponent's head/shoulder when the arm extends.
-- **Head movement**: Change in head keypoint position between frames. Useful to see slips or ducks.
-- **Balance**: Ratio of shoulder width vs hip width, or vertical alignment of head over hips.
-- **Attack readiness**: How extended the arms are and how open the guard is before a strike.
-
-These can be computed frame by frame after running YOLOv11-Pose. The quantized model makes it feasible to process video on a Snapdragon phone.
+See `src/analyze_keypoints.py` for example functions.
 
 ## Files
 
-- `notebooks/01_export_quantize_profile.ipynb` — Notebook with the steps.
-- `src/inference_demo.py` — Example script.
+- `notebooks/01_export_quantize_profile.ipynb` — Export and quantize.
+- `notebooks/02_ufc_analysis.ipynb` — UFC analysis workflow.
+- `src/download_dataset.py` — Prepare the Mendeley dataset.
+- `src/analyze_keypoints.py` — Calculate guard height and stance width.
+- `src/inference_demo.py` — Simple demo.
 
 ## Model License
 
