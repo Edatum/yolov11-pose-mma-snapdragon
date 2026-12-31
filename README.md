@@ -1,54 +1,54 @@
-# YOLOv11-Pose: Cuantización e Inferencia On-Device en Snapdragon
+# YOLOv11-Pose: Quantization and On-Device Inference on Snapdragon
 
-Proyecto intermedio de inferencia y cuantización con **YOLOv11-Pose** para estimación de pose, orientado a análisis de deportes (MMA/UFC) y preparado para correr en SoC Snapdragon.
+Intermediate project on inference and quantization with **YOLOv11-Pose** for pose estimation. Focused on sports analysis (MMA/UFC) and prepared to run on Snapdragon SoCs.
 
-## Objetivo
+## Objective
 
-Exportar el modelo YOLOv11-Pose (YOLO11n-pose), cuantizarlo a INT8 con Qualcomm AI Hub y perfilarlo en dispositivos Snapdragon para medir latencia, tamaño y calidad de los keypoints.
+Export the YOLOv11-Pose model (YOLO11n-pose), quantize it to INT8 with Qualcomm AI Hub, and profile it on Snapdragon devices to measure latency, size, and keypoint quality.
 
-## Qué hice
+## What I Did
 
-- Exporté el modelo base con `qai-hub-models`.
-- Apliqué cuantización w8a8 (weights y activations en INT8).
-- Comparé el tamaño (de ~11.1 MB a ~3.6 MB).
-- Perfilé en dispositivo Snapdragon vía AI Hub Workbench.
-- Documenté las decisiones siguiendo el método de análisis (radiografía del modelo, verificación de precisión visual en keypoints principales).
+- Exported the base model with `qai-hub-models`.
+- Applied w8a8 quantization (weights and activations in INT8).
+- Compared size (from ~11.1 MB to ~3.6 MB).
+- Profiled on a Snapdragon device via AI Hub Workbench.
+- Documented decisions following the analysis method (model radiography, visual verification of main keypoints).
 
-## Cómo correrlo
+## How to Run
 
 ```bash
 pip install -r requirements.txt
 qai-hub-models install yolov11_pose
-qai-hub configure --api_token TU_TOKEN
+qai-hub configure --api_token YOUR_TOKEN
 
-# Demo local
+# Local demo
 python -m qai_hub_models.models.yolov11_pose.demo
 
-# Export + cuantización
+# Export + quantization
 python -m qai_hub_models.models.yolov11_pose.export --quantize w8a8
 ```
 
-## Resultados aproximados
+## Approximate Results
 
-| Versión     | Tamaño | Latencia (aprox) | Notas                          |
-|-------------|--------|------------------|--------------------------------|
-| FP32        | 11.1 MB| Más alta         | Base                           |
-| w8a8        | ~3.6 MB| Mejor            | Buen balance para móvil        |
-| w8a16       | ~5.8 MB| Intermedia       | Más precisión en keypoints     |
+| Version | Size    | Latency (approx) | Notes                          |
+|---------|---------|------------------|--------------------------------|
+| FP32    | 11.1 MB | Higher           | Base                           |
+| w8a8    | ~3.6 MB | Better           | Good balance for mobile        |
+| w8a16   | ~5.8 MB | Intermediate     | More precision on keypoints    |
 
-Los keypoints principales (hombros, codos, muñecas, cadera) se mantienen bien después de la cuantización. En videos de peleas o entrenamientos se puede usar para analizar stance o movimientos.
+Main keypoints (shoulders, elbows, wrists, hips) stay good after quantization. Can be used on fight or training videos to analyze stance or movements.
 
-## Archivos
+## Files
 
-- `notebooks/01_export_quantize_profile.ipynb` — Notebook con los pasos.
-- `src/inference_demo.py` — Script de ejemplo.
+- `notebooks/01_export_quantize_profile.ipynb` — Notebook with the steps.
+- `src/inference_demo.py` — Example script.
 
-## Licencia del modelo
+## Model License
 
-YOLOv11-Pose tiene licencia AGPL-3.0. El export se hace a través de AI Hub porque no se puede distribuir el modelo cuantizado directamente por restricciones de licencia.
+YOLOv11-Pose is under AGPL-3.0. Export is done through AI Hub because the quantized model cannot be distributed directly due to licensing restrictions.
 
 ---
 
 Eduardo Santos Flores  
-Estudiante de Inteligencia Artificial y Análisis de Datos  
+AI and Data Analytics Student  
 Tijuana, Baja California
