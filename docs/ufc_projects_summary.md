@@ -1,6 +1,6 @@
 # UFC Data Analysis Projects
 
-Additional portfolio projects using tabular UFC data + quantization angle for Snapdragon.
+Portfolio projects using tabular UFC data.
 
 ## 1. Fight Outcome Prediction
 - Dataset: nlbair/ufc-data (6,743 fights)
@@ -22,4 +22,4 @@ Additional portfolio projects using tabular UFC data + quantization angle for Sn
 - Accuracy: 96.0%
 - Title rate: 3.8%
 
-All models are lightweight and suitable for quantization + on-device profiling with AI Hub on Snapdragon.
+All models are lightweight and ready for further analysis or deployment.
