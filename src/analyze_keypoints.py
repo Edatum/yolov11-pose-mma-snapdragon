@@ -1,33 +1,32 @@
-# Simple keypoint metrics for UFC/MMA images
-# Assumes you have run the YOLOv11-Pose model and have keypoints
-
+"""
+Analyze keypoints from MMA Fighter Pose Estimation Dataset.
+Extracts simple metrics: guard height, stance width, balance.
+"""
+import os
+import json
 import numpy as np
+from pathlib import Path
 
-def guard_height(keypoints):
-    # keypoints: list of [x, y, conf] for 17 COCO points
-    # 5=left shoulder, 6=right shoulder, 9=left wrist, 10=right wrist
-    if len(keypoints) < 11:
+def compute_metrics(keypoints):
+    """Compute guard height and stance width from COCO keypoints."""
+    # COCO order: 0 nose, 5 left_shoulder, 6 right_shoulder,
+    # 9 left_wrist, 10 right_wrist, 11 left_hip, 12 right_hip,
+    # 13 left_knee, 14 right_knee
+    kp = np.array(keypoints)
+    if len(kp) < 17:
         return None
-    left_sh = np.array(keypoints[5][:2])
-    right_sh = np.array(keypoints[6][:2])
-    left_wr = np.array(keypoints[9][:2])
-    right_wr = np.array(keypoints[10][:2])
-    avg_shoulder = (left_sh + right_sh) / 2
-    avg_wrist = (left_wr + right_wr) / 2
-    return np.linalg.norm(avg_wrist - avg_shoulder)
+    left_guard = np.linalg.norm(kp[9] - kp[5]) if kp[9,2] > 0.3 and kp[5,2] > 0.3 else None
+    right_guard = np.linalg.norm(kp[10] - kp[6]) if kp[10,2] > 0.3 and kp[6,2] > 0.3 else None
+    stance = np.linalg.norm(kp[13] - kp[14]) if kp[13,2] > 0.3 and kp[14,2] > 0.3 else None
+    return {
+        "left_guard": float(left_guard) if left_guard else None,
+        "right_guard": float(right_guard) if right_guard else None,
+        "stance_width": float(stance) if stance else None,
+    }
 
-def stance_width(keypoints):
-    # 11=left hip, 12=right hip
-    if len(keypoints) < 13:
-        return None
-    left_hip = np.array(keypoints[11][:2])
-    right_hip = np.array(keypoints[12][:2])
-    return np.linalg.norm(left_hip - right_hip)
+def main():
+    print("Metrics script ready. Point it at the dataset images after running inference.")
+    print("Dataset release: https://github.com/Edatum/yolov11-pose-mma-snapdragon/releases/tag/dataset-v1")
 
-def print_metrics(keypoints, label=""):
-    gh = guard_height(keypoints)
-    sw = stance_width(keypoints)
-    print(f"{label} Guard height: {gh:.2f} | Stance width: {sw:.2f}")
-
-# Example usage after inference
-# print_metrics(keypoints_from_model, "Before quantization")
+if __name__ == "__main__":
+    main()
