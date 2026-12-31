@@ -30,9 +30,15 @@ python -m qai_hub_models.models.yolov11_pose.export --quantize w8a8
 
 ### Using the UFC Dataset
 
-1. Download the **MMA Fighter Pose Estimation Dataset** from Mendeley:
-   https://data.mendeley.com/datasets/c456bnk8bm
-2. Place the zip in `data/mma_pose.zip`
+The full dataset is available in the GitHub Release:
+
+**[MMA Fighter Pose Estimation Dataset](https://github.com/Edatum/yolov11-pose-mma-snapdragon/releases/tag/dataset-v1)**
+
+Citation:  
+Faisal, Hasan (2026), “MMA Fighter Pose Estimation Dataset: Keypoint-Annotated UFC Stand-Up Combat Images for Computer Vision”, Mendeley Data, V2, doi: 10.17632/c456bnk8bm.2
+
+1. Download the zip from the release above.
+2. Place it in `data/mma_pose.zip`
 3. Run:
    ```bash
    python src/download_dataset.py
@@ -60,8 +66,9 @@ See `src/analyze_keypoints.py` for example functions.
 
 - `notebooks/01_export_quantize_profile.ipynb` — Export and quantize.
 - `notebooks/02_ufc_analysis.ipynb` — UFC analysis workflow.
-- `src/download_dataset.py` — Prepare the Mendeley dataset.
+- `src/download_dataset.py` — Prepare the dataset.
 - `src/analyze_keypoints.py` — Calculate guard height and stance width.
+- `src/run_inference_on_images.py` — Run on a folder of images.
 - `src/inference_demo.py` — Simple demo.
 
 ## Model License
